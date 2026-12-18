@@ -1,15 +1,16 @@
 .PHONY: build run
 
-all: build
+all: run
 
-CC = gcc
-CFLAGS = -Wall -Werror
+CC := gcc
+CFLAGS := -Wall -Werror -g
 
-SRCS = $(wildcard src/*.c)
+SRCS := $(wildcard src/*.c)
 
-build: 
-	@mkdir -p bin
-	gcc $(CFLAGS) $(SRCS) -o bin/nummy
+run: nummy
+	@./nummy
 
-run:
-	@./bin/nummy
+nummy: $(SRCS)
+	gcc $(CFLAGS) $(SRCS) -o nummy
+
+
